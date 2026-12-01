@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JavaScript DOM Tasks</title>
+</head>
+<body>
+
+  <h1>JavaScript DOM Tasks</h1>
+
+  <!-- ===== Task 1: change heading text using getElementById() ===== -->
+  <h2>Task 1: getElementById() - change heading</h2>
+  <h3 id="heading1">This is the old heading</h3>
+  <button onclick="changeHeading()">Change Heading</button>
+  <hr>
+
+  <!-- ===== Task 2: change paragraph colour and font size ===== -->
+  <h2>Task 2: getElementById() - change colour and font size</h2>
+  <p id="para2">This paragraph will turn blue and become bigger.</p>
+  <button onclick="changeParagraph()">Change Paragraph</button>
+  <hr>
+
+  <!-- ===== Task 3: getElementsByTagName() - all paragraphs green ===== -->
+  <h2>Task 3: getElementsByTagName() - paragraphs green</h2>
+  <div id="task3">
+    <p>Paragraph one</p>
+    <p>Paragraph two</p>
+    <p>Paragraph three</p>
+    <p>Paragraph four</p>
+  </div>
+  <hr>
+
+  <!-- ===== Task 4: count list items using getElementsByTagName() ===== -->
+  <h2>Task 4: getElementsByTagName() - count list items</h2>
+  <ul id="list4">
+    <li>Item 1</li>
+    <li>Item 2</li>
+    <li>Item 3</li>
+    <li>Item 4</li>
+    <li>Item 5</li>
+  </ul>
+  <p id="count4"></p>
+  <hr>
+
+  <!-- ===== Task 5: getElementsByClassName() - change background colour ===== -->
+  <h2>Task 5: getElementsByClassName() - background colour</h2>
+  <p class="colorPara">Paragraph one</p>
+  <p class="colorPara">Paragraph two</p>
+  <p class="colorPara">Paragraph three</p>
+  <hr>
+
+  <!-- ===== Task 6: disable buttons using getElementsByClassName() ===== -->
+  <h2>Task 6: getElementsByClassName() - disable buttons</h2>
+  <button class="myBtn">Button 1</button>
+  <button class="myBtn">Button 2</button>
+  <button class="myBtn">Button 3</button>
+  <button class="myBtn">Button 4</button>
+  <br><br>
+  <button onclick="disableButtons()">Disable All Buttons</button>
+  <hr>
+
+  <!-- ===== Task 7: querySelector() - change heading text ===== -->
+  <h2>Task 7: querySelector() - change heading</h2>
+  <h3 id="heading7">This is the old heading</h3>
+  <button onclick="changeHeading7()">Change Heading</button>
+  <hr>
+
+  <!-- ===== Task 8: querySelectorAll() - change colour and font style ===== -->
+  <h2>Task 8: querySelectorAll() - colour and font style</h2>
+  <p class="item">Element one</p>
+  <p class="item">Element two</p>
+  <p class="item">Element three</p>
+  <p class="item">Element four</p>
+  <p class="item">Element five</p>
+
+
+  <script>
+    // Task 1
+    function changeHeading() {
+      document.getElementById("heading1").innerText = "This is the new heading";
+    }
+
+
+    // Task 2
+    function changeParagraph() {
+      let para = document.getElementById("para2");
+      para.style.color = "blue";
+      para.style.fontSize = "28px";
+    }
+
+
+    // Task 3
+    // the task3 div is used so that only these four paragraphs change
+    // (if we used document.getElementsByTagName("p") it would change every p on the page)
+    let paras = document.getElementById("task3").getElementsByTagName("p");
+    for (let i = 0; i < paras.length; i++) {
+      paras[i].style.color = "green";
+    }
+
+
+    // Task 4
+    let items = document.getElementById("list4").getElementsByTagName("li");
+    document.getElementById("count4").innerText = "Total list items: " + items.length;
+
+
+    // Task 5
+    let colorParas = document.getElementsByClassName("colorPara");
+    for (let i = 0; i < colorParas.length; i++) {
+      colorParas[i].style.backgroundColor = "yellow";
+    }
+
+
+    // Task 6
+    function disableButtons() {
+      let buttons = document.getElementsByClassName("myBtn");
+      for (let i = 0; i < buttons.length; i++) {
+        buttons[i].disabled = true;
+      }
+    }
+
+
+    // Task 7
+    function changeHeading7() {
+      document.querySelector("#heading7").innerText = "This is the new heading";
+    }
+
+
+    // Task 8
+    let allItems = document.querySelectorAll(".item");
+    for (let i = 0; i < allItems.length; i++) {
+      allItems[i].style.color = "red";
+      allItems[i].style.fontStyle = "italic";
+    }
+  </script>
+
+</body>
+</html>
