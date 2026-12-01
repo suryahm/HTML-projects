@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JavaScript DOM Events and Event Listeners</title>
+
+  <style>
+    body.dark {
+      background-color: #222;
+      color: white;
+    }
+
+    #t5Box, #l4Box {
+      width: 200px;
+      height: 100px;
+      background-color: lightblue;
+      border: 1px solid black;
+    }
+
+    #t10Input {
+      border: 2px solid gray;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>DOM Events and Event Listener Tasks</h1>
+
+  <!-- ===================================================== -->
+  <!--                  PART 1: DOM EVENTS                   -->
+  <!-- ===================================================== -->
+  <h1>Part 1: DOM Events</h1>
+
+  <h2>1. Button Click</h2>
+  <button id="t1Btn">Click Me</button>
+  <p id="t1Msg"></p>
+  <hr>
+
+  <h2>2. Change Text Color</h2>
+  <p id="t2Para">This text will change its colour.</p>
+  <button id="t2Btn">Change Colour</button>
+  <hr>
+
+  <h2>3. Show Input Value</h2>
+  <input type="text" id="t3Input" placeholder="Enter something">
+  <button id="t3Btn">Show</button>
+  <p id="t3Output"></p>
+  <hr>
+
+  <h2>4. Count Clicks</h2>
+  <button id="t4Btn">Click Me</button>
+  <p id="t4Count">Clicked 0 times</p>
+  <hr>
+
+  <h2>5. Mouse Hover</h2>
+  <div id="t5Box">Hover over me</div>
+  <hr>
+
+  <h2>6. Double-Click Event</h2>
+  <button id="t6Btn">Double click me</button>
+  <hr>
+
+  <h2>7. Keyboard Event</h2>
+  <input type="text" id="t7Input" placeholder="Press any key">
+  <p id="t7Output"></p>
+  <hr>
+
+  <h2>8. Hide and Show Text</h2>
+  <p id="t8Para">This paragraph will hide and show.</p>
+  <button id="t8Btn">Hide / Show</button>
+  <hr>
+
+  <h2>9. Change Image</h2>
+  <img id="t9Img" src="https://picsum.photos/id/10/300/200" alt="image">
+  <br><br>
+  <button id="t9Btn">Change Image</button>
+  <hr>
+
+  <h2>10. Focus and Blur</h2>
+  <input type="text" id="t10Input" placeholder="Click inside me">
+  <hr>
+
+
+  <!-- ===================================================== -->
+  <!--                PART 2: EVENT LISTENER TASKS           -->
+  <!-- ===================================================== -->
+  <h1>Part 2: Event Listener Tasks</h1>
+
+  <h2>1. Button Click Counter</h2>
+  <button id="l1Btn">Click Me</button>
+  <p>Counter: <span id="l1Count">0</span></p>
+  <hr>
+
+  <h2>2. Change Text</h2>
+  <p id="l2Para">This is the old text.</p>
+  <button id="l2Btn">Change Text</button>
+  <hr>
+
+  <h2>3. Toggle Dark Mode</h2>
+  <button id="l3Btn">Dark Mode</button>
+  <hr>
+
+  <h2>4. Mouse Hover Effect</h2>
+  <div id="l4Box">Hover over me</div>
+  <hr>
+
+  <h2>5. Live Input Display</h2>
+  <input type="text" id="l5Input" placeholder="Type something">
+  <p id="l5Output"></p>
+  <hr>
+
+  <h2>6. Character Counter</h2>
+  <textarea id="l6Text" rows="4" cols="40" placeholder="Type here"></textarea>
+  <p id="l6Count">Characters: 0</p>
+  <hr>
+
+  <h2>7. Form Validation</h2>
+  <form id="l7Form">
+    <input type="text" id="l7Name" placeholder="Name">
+    <input type="text" id="l7Email" placeholder="Email">
+    <button type="submit">Submit</button>
+  </form>
+  <p id="l7Msg"></p>
+  <hr>
+
+  <h2>8. Keyboard Event</h2>
+  <input type="text" id="l8Input" placeholder="Press Enter here">
+  <p id="l8Output"></p>
+  <hr>
+
+  <h2>9. Add Items to a List</h2>
+  <input type="text" id="l9Input" placeholder="Enter an item">
+  <button id="l9Btn">Add</button>
+  <ul id="l9List"></ul>
+  <hr>
+
+  <h2>10. Event Delegation - Delete Items</h2>
+  <p>Click an item to delete it.</p>
+  <ul id="l10List">
+    <li>Apple</li>
+    <li>Banana</li>
+    <li>Cherry</li>
+    <li>Mango</li>
+    <li>Orange</li>
+  </ul>
+
+
+  <script>
+    // =====================================================
+    //                  PART 1: DOM EVENTS
+    // =====================================================
+
+    // 1. Button Click
+    document.getElementById("t1Btn").addEventListener("click", function () {
+      document.getElementById("t1Msg").innerText = "Hello, World!";
+    });
+
+
+    // 2. Change Text Color
+    document.getElementById("t2Btn").addEventListener("click", function () {
+      document.getElementById("t2Para").style.color = "red";
+    });
+
+
+    // 3. Show Input Value
+    document.getElementById("t3Btn").addEventListener("click", function () {
+      let value = document.getElementById("t3Input").value;
+      document.getElementById("t3Output").innerText = "You entered: " + value;
+    });
+
+
+    // 4. Count Clicks
+    let clickCount = 0;
+    document.getElementById("t4Btn").addEventListener("click", function () {
+      clickCount++;
+      document.getElementById("t4Count").innerText = "Clicked " + clickCount + " times";
+    });
+
+
+    // 5. Mouse Hover
+    document.getElementById("t5Box").addEventListener("mouseover", function () {
+      this.style.backgroundColor = "orange";
+    });
+
+
+    // 6. Double-Click Event
+    document.getElementById("t6Btn").addEventListener("dblclick", function () {
+      alert("You double clicked the button!");
+    });
+
+
+    // 7. Keyboard Event
+    document.getElementById("t7Input").addEventListener("keydown", function (event) {
+      document.getElementById("t7Output").innerText = "Key pressed: " + event.key;
+    });
+
+
+    // 8. Hide and Show Text
+    document.getElementById("t8Btn").addEventListener("click", function () {
+      let para = document.getElementById("t8Para");
+      if (para.style.display === "none") {
+        para.style.display = "block";
+      } else {
+        para.style.display = "none";
+      }
+    });
+
+
+    // 9. Change Image
+    let image1 = "https://picsum.photos/id/10/300/200";
+    let image2 = "https://picsum.photos/id/20/300/200";
+
+    document.getElementById("t9Btn").addEventListener("click", function () {
+      let img = document.getElementById("t9Img");
+      if (img.src === image1) {
+        img.src = image2;
+      } else {
+        img.src = image1;
+      }
+    });
+
+
+    // 10. Focus and Blur
+    let focusInput = document.getElementById("t10Input");
+
+    focusInput.addEventListener("focus", function () {
+      focusInput.style.borderColor = "blue";
+    });
+
+    focusInput.addEventListener("blur", function () {
+      focusInput.style.borderColor = "gray";
+    });
+
+
+    // =====================================================
+    //               PART 2: EVENT LISTENER TASKS
+    // =====================================================
+
+    // 1. Button Click Counter
+    let counter = 0;
+    document.getElementById("l1Btn").addEventListener("click", function () {
+      counter++;
+      document.getElementById("l1Count").innerText = counter;
+    });
+
+
+    // 2. Change Text
+    document.getElementById("l2Btn").addEventListener("click", function () {
+      document.getElementById("l2Para").innerText = "Hello, JavaScript!";
+    });
+
+
+    // 3. Toggle Dark Mode
+    document.getElementById("l3Btn").addEventListener("click", function () {
+      document.body.classList.toggle("dark");
+    });
+
+
+    // 4. Mouse Hover Effect
+    let hoverBox = document.getElementById("l4Box");
+
+    hoverBox.addEventListener("mouseenter", function () {
+      hoverBox.style.backgroundColor = "orange";
+    });
+
+    hoverBox.addEventListener("mouseleave", function () {
+      hoverBox.style.backgroundColor = "";   // goes back to the CSS colour
+    });
+
+
+    // 5. Live Input Display
+    document.getElementById("l5Input").addEventListener("input", function () {
+      document.getElementById("l5Output").innerText = this.value;
+    });
+
+
+    // 6. Character Counter
+    document.getElementById("l6Text").addEventListener("input", function () {
+      document.getElementById("l6Count").innerText = "Characters: " + this.value.length;
+    });
+
+
+    // 7. Form Validation
+    document.getElementById("l7Form").addEventListener("submit", function (event) {
+      event.preventDefault();   // stop the page from reloading
+
+      let nameValue = document.getElementById("l7Name").value.trim();
+      let emailValue = document.getElementById("l7Email").value.trim();
+      let message = document.getElementById("l7Msg");
+
+      if (nameValue === "" || emailValue === "") {
+        message.innerText = "Error: Please fill in both name and email.";
+        message.style.color = "red";
+      } else {
+        message.innerText = "Form submitted successfully!";
+        message.style.color = "green";
+      }
+    });
+
+
+    // 8. Keyboard Event (Enter key)
+    document.getElementById("l8Input").addEventListener("keydown", function (event) {
+      if (event.key === "Enter") {
+        document.getElementById("l8Output").innerText = "You pressed Enter!";
+      }
+    });
+
+
+    // 9. Add Items to a List
+    document.getElementById("l9Btn").addEventListener("click", function () {
+      let input = document.getElementById("l9Input");
+      let text = input.value.trim();
+
+      if (text === "") {
+        return;   // ignore empty input
+      }
+
+      let li = document.createElement("li");
+      li.innerText = text;
+      document.getElementById("l9List").appendChild(li);
+
+      input.value = "";   // clear the input
+    });
+
+
+    // 10. Event Delegation - Delete Items
+    // only one listener on the ul, not on every li
+    document.getElementById("l10List").addEventListener("click", function (event) {
+      if (event.target.tagName === "LI") {
+        event.target.remove();
+      }
+    });
+  </script>
+
+</body>
+</html>
