@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JavaScript Classes and Objects</title>
+</head>
+<body>
+
+  <h1>JavaScript Classes and Objects</h1>
+  <p>Open the browser console (F12 and click Console) to see the output.</p>
+
+  <script>
+       console.log("----- Task 1: Person Class -----");
+
+    class Person {
+      constructor(name, age) {
+        this.name = name;
+        this.age = age;
+      }
+
+      greet() {
+        console.log("Hi, my name is " + this.name + " and I am " + this.age + " years old.");
+      }
+    }
+
+    let person1 = new Person("Alex", 25);
+    person1.greet();
+
+
+    // ---------- Task 2: Student Grade System ----------
+    console.log("----- Task 2: Student Grade System -----");
+
+    class Student {
+      constructor(name, marks) {
+        this.name = name;
+        this.marks = marks;
+      }
+
+      getGrade() {
+        if (this.marks >= 90) {
+          return "A";
+        } else if (this.marks >= 75) {
+          return "B";
+        } else if (this.marks >= 50) {
+          return "C";
+        } else {
+          return "Fail";
+        }
+      }
+    }
+
+    let student1 = new Student("Arun", 92);
+    let student2 = new Student("Bala", 68);
+    let student3 = new Student("Charan", 40);
+
+    console.log(student1.name + " - Grade: " + student1.getGrade());
+    console.log(student2.name + " - Grade: " + student2.getGrade());
+    console.log(student3.name + " - Grade: " + student3.getGrade());
+
+
+    // ---------- Task 3: Bank Account ----------
+    console.log("----- Task 3: Bank Account -----");
+
+    class BankAccount {
+      constructor(accountHolder, balance) {
+        this.accountHolder = accountHolder;
+        this.balance = balance;
+      }
+
+      deposit(amount) {
+        this.balance += amount;
+        console.log("Deposited " + amount + ". New balance: " + this.balance);
+      }
+
+      withdraw(amount) {
+        if (amount > this.balance) {
+          console.log("Insufficient balance. Cannot withdraw " + amount);
+        } else {
+          this.balance -= amount;
+          console.log("Withdrew " + amount + ". New balance: " + this.balance);
+        }
+      }
+
+      checkBalance() {
+        console.log(this.accountHolder + "'s balance: " + this.balance);
+      }
+    }
+
+    let account1 = new BankAccount("Surya", 5000);
+    account1.checkBalance();
+    account1.deposit(2000);
+    account1.withdraw(3000);
+    account1.withdraw(10000);   // more than balance, so it should fail
+    account1.checkBalance();
+
+
+    // ---------- Task 4: Employee -> Manager ----------
+    console.log("----- Task 4: Employee and Manager -----");
+
+    class Employee {
+      constructor(name, salary) {
+        this.name = name;
+        this.salary = salary;
+      }
+
+      getDetails() {
+        return "Name: " + this.name + ", Salary: " + this.salary;
+      }
+    }
+
+    class Manager extends Employee {
+      constructor(name, salary, department) {
+        super(name, salary);   // calls the Employee constructor
+        this.department = department;
+      }
+
+      // overriding getDetails()
+      getDetails() {
+        return super.getDetails() + ", Department: " + this.department;
+      }
+    }
+
+    let employee1 = new Employee("Ravi", 30000);
+    let manager1 = new Manager("Meena", 70000, "Sales");
+
+    console.log(employee1.getDetails());
+    console.log(manager1.getDetails());
+
+
+    // ---------- Task 5: Shape -> Rectangle ----------
+    console.log("----- Task 5: Shape and Rectangle -----");
+
+    class Shape {
+      getArea() {
+        return 0;
+      }
+    }
+
+    class Rectangle extends Shape {
+      constructor(length, width) {
+        super();
+        this.length = length;
+        this.width = width;
+      }
+
+      // overriding getArea()
+      getArea() {
+        return this.length * this.width;
+      }
+    }
+
+    let shape1 = new Shape();
+    let rectangle1 = new Rectangle(10, 5);
+
+    console.log("Shape area:", shape1.getArea());
+    console.log("Rectangle area:", rectangle1.getArea());
+
+
+    // ---------- Task 6: Vehicle -> ElectricCar ----------
+    console.log("----- Task 6: Vehicle and ElectricCar -----");
+
+    class Vehicle {
+      constructor(brand, speed) {
+        this.brand = brand;
+        this.speed = speed;
+      }
+
+      accelerate(value) {
+        this.speed += value;
+        console.log(this.brand + " speed is now " + this.speed + " km/h");
+      }
+    }
+
+    class ElectricCar extends Vehicle {
+      constructor(brand, speed, batteryLevel) {
+        super(brand, speed);
+        this.batteryLevel = batteryLevel;
+      }
+
+      chargeBattery() {
+        this.batteryLevel = 100;
+        console.log(this.brand + " battery charged to " + this.batteryLevel + "%");
+      }
+    }
+
+    let car1 = new Vehicle("Honda", 40);
+    car1.accelerate(20);
+
+    let electricCar1 = new ElectricCar("Tesla", 50, 30);
+    electricCar1.accelerate(30);   // accelerate() is inherited, not rewritten
+    electricCar1.chargeBattery();
+
+
+    // ---------- Task 7: User -> Admin ----------
+    console.log("----- Task 7: User and Admin -----");
+
+    class User {
+      constructor(username) {
+        this.username = username;
+      }
+
+      login() {
+        console.log(this.username + " logged in as a normal user.");
+      }
+    }
+
+    class Admin extends User {
+      deleteUser(username) {
+        console.log("Admin " + this.username + " deleted the user: " + username);
+      }
+
+      // overriding login()
+      login() {
+        console.log(this.username + " logged in as ADMIN with full access.");
+      }
+    }
+
+    let user1 = new User("arun");
+    let admin1 = new Admin("surya");
+
+    user1.login();
+    admin1.login();
+    admin1.deleteUser("arun");
+  </script>
+
+</body>
+</html>
