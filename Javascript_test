@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JavaScript Questions and Answers</title>
+</head>
+<body>
+
+  <h1>JavaScript Questions and Answers</h1>
+  <p>Open the browser console (F12 and click Console) to see the output of questions 1, 2 and 3.</p>
+
+  // Question 4 
+  <h2>4. DOM Event Listener in JavaScript</h2>
+  <p>
+    <b>What it is:</b> An event listener waits for an event (click, keydown, mouseover, submit etc.)
+    to happen on an element. When the event happens, the function given to it runs.
+    It is added using the <code>addEventListener()</code> method.
+  </p>
+  <p>
+    <b>Syntax:</b> <code>element.addEventListener("event", function)</code>
+  </p>
+  <ul>
+    <li>First argument - the name of the event, like "click".</li>
+    <li>Second argument - the function (handler) that runs when the event happens.</li>
+    <li>The handler gets an <b>event object</b> that has details about the event (event.target, event.key etc.).</li>
+  </ul>
+  <p>
+    <b>Why use it:</b> We can add many listeners to the same element, the HTML stays clean
+    (no onclick="" inside the tags), and a listener can be removed using <code>removeEventListener()</code>.
+  </p>
+
+  <p><b>Example:</b> click the button to see the message.</p>
+  <button id="eventBtn">Click Me</button>
+  <p id="eventOutput"></p>
+  <hr>
+
+  // Question 5
+  <h2>5. Async / Await in JavaScript</h2>
+  <p>
+    <b>What it is:</b> async/await is a simple way to work with promises (code that takes time,
+    like getting data from a server). It makes asynchronous code look like normal step by step code.
+  </p>
+  <ul>
+    <li><code>async</code> - written before a function. The function always returns a promise.</li>
+    <li><code>await</code> - used inside an async function. It waits until the promise is finished
+        and gives the result, without blocking the rest of the page.</li>
+    <li><code>try / catch</code> - used to handle errors if the promise is rejected.</li>
+  </ul>
+
+  <p><b>Example:</b> the function waits 2 seconds to "get" a user. Click a button to try it.</p>
+  <button id="successBtn">Load User (success)</button>
+  <button id="failBtn">Load User (fail)</button>
+  <p id="asyncOutput"></p>
+
+
+  <script>
+    
+    // 1. Armstrong number using while loop
+    
+    let number = 153;
+    let temp = number;
+    let digits = String(number).length;
+    let sum = 0;
+
+    while (temp > 0) {
+      let digit = temp % 10;               // get the last digit
+      sum += Math.pow(digit, digits);      // digit raised to number of digits
+      temp = Math.floor(temp / 10);        // remove the last digit
+    }
+
+    if (sum === number) {
+      console.log(number + " is an Armstrong number");
+    } else {
+      console.log(number + " is not an Armstrong number");
+    }
+
+
+    
+    // 2. Palindrome string
+    
+    let text = "Madam";
+    let lower = text.toLowerCase();
+    let reversed = lower.split("").reverse().join("");
+
+    if (lower === reversed) {
+      console.log(text + " is a palindrome");
+    } else {
+      console.log(text + " is not a palindrome");
+    }
+
+
+    
+    // 3. Fibonacci series (first 10 terms)
+    
+    let first = 0;
+    let second = 1;
+    let series = "";
+
+    for (let i = 1; i <= 10; i++) {
+      series += first + " ";
+      let next = first + second;
+      first = second;
+      second = next;
+    }
+
+    console.log("Fibonacci series: " + series);
+
+
+    
+    // 4. DOM Event Listener example
+    
+    let eventBtn = document.getElementById("eventBtn");
+
+    eventBtn.addEventListener("click", function (event) {
+      document.getElementById("eventOutput").innerText =
+        "Button was clicked! The event type is: " + event.type;
+    });
+
+
+    
+    // 5. Async / Await example
+    
+
+    
+    function getUser(isSuccess) {
+      return new Promise(function (resolve, reject) {
+        setTimeout(function () {
+          if (isSuccess) {
+            resolve({ id: 1, name: "Surya" });
+          } else {
+            reject("Could not load the user");
+          }
+        }, 2000);
+      });
+    }
+
+    
+    async function showUser(isSuccess) {
+      let output = document.getElementById("asyncOutput");
+      output.innerText = "Loading...";
+
+      try {
+        let user = await getUser(isSuccess);   // waits here for 2 seconds
+        output.innerText = "User loaded: " + user.name;
+      } catch (error) {
+        output.innerText = "Error: " + error;
+      }
+    }
+
+    document.getElementById("successBtn").addEventListener("click", function () {
+      showUser(true);
+    });
+
+    document.getElementById("failBtn").addEventListener("click", function () {
+      showUser(false);
+    });
+  </script>
+
+</body>
+</html>
